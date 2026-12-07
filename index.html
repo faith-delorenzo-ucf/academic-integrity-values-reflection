@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What will you stand for? | Academic Integrity</title>
+<style>
+*{box-sizing:border-box} html{background:#f6f5ef;color:#20251f;font:100%/1.5 "Atkinson Hyperlegible Next",Arial,sans-serif}body{margin:0}main{max-width:68rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 3rem}header{border-bottom:2px solid #252b24;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:.7rem;font-size:.9rem}header strong{border-left:.65rem solid #efbd36;padding-left:.65rem}h1,h2,.valueName{font-family:Georgia,serif;line-height:1.1}h1{font-size:clamp(2.45rem,6vw,4.4rem);letter-spacing:-.05em;margin:1.7rem 0 .65rem}h2{font-size:2rem;margin:0 0 .7rem}p{margin:.45rem 0 1rem}.intro{max-width:43rem;font-size:1.1rem}.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem;align-items:start;margin:1.7rem 0}.deck{padding:.6rem .5rem .8rem 0}.card{position:relative;background:#ffdc72;border:2px solid #262c24;border-radius:.55rem;padding:1.4rem;box-shadow:5px 6px 0 #e3dece,6px 7px 0 #444a3d;min-height:13rem;display:flex;flex-direction:column;justify-content:space-between;cursor:grab}.card:active{cursor:grabbing}.meta{font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.8rem}.valueName{display:block;font-size:clamp(2.2rem,4vw,3.5rem);margin:.8rem 0 .4rem}.card p{margin:0}.bins{display:grid;gap:.6rem}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #1755a0;outline-offset:3px}.bin{background:#fff;border:1.5px solid #7b8275;text-align:left;padding:.7rem 1rem;border-radius:.5rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:3.5rem}.bin:hover,.bin.over{background:#edf2e6;border-color:#344d30}.bin b{font-size:1.05rem}.count{background:#eeefe9;min-width:2rem;border-radius:1rem;text-align:center;font-variant-numeric:tabular-nums}.hint{font-size:.94rem;color:#424b40}.primary{background:#263a2a;color:white;padding:.65rem 1.2rem;border:2px solid #263a2a;border-radius:.4rem;font-weight:bold}.secondary,select{background:white;border:1px solid #626b61;border-radius:.35rem;padding:.55rem .8rem}.actions{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:1.2rem 0}details{border-block:1px solid #b5b7ac;padding:.7rem 0}summary{cursor:pointer;font-weight:bold;padding:.3rem}ul{list-style:none;padding:0}li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.5rem 0;border-top:1px solid #d5d8ce;flex-wrap:wrap}select{max-width:100%}.panel{background:#fff;border:1px solid #a5aa9e;border-left:5px solid #d4a522;border-radius:.3rem;padding:clamp(1rem,3vw,2rem);max-width:48rem;margin:1.5rem 0}.panel label{font-weight:bold;display:block;margin-bottom:.5rem}.panel h2{margin-top:.5rem}.panel blockquote{margin:1rem 0;padding:.85rem 1rem;background:#f3f4ee;border-left:3px solid #67795c}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}@media(max-width:620px){main{padding-top:1rem}.work{grid-template-columns:1fr;gap:.7rem;margin:1rem 0}.card{min-height:10.5rem}.valueName{font-size:2.4rem}header{font-size:.8rem}}
+</style>
+</head>
+<body><main>
+<header><strong>UCF · Academic Integrity</strong><span>Module 1 / Reflection</span></header>
+<h1 id="activityTitle" tabindex="-1">What will you stand for?</h1>
+<section id="sort">
+<p class="intro">Think about the classmate you want to be at UCF. When you have a tough call to make, which values tend to guide you?</p>
+<div class="work"><div class="deck"><div class="card" id="card" draggable="true"><span class="meta" id="position"></span><div><strong class="valueName" id="valueName"></strong><p id="meaning"></p></div></div></div>
+<div><h2 style="font:700 1.1rem/1.4 Arial,sans-serif">How much does this guide you?</h2><div class="bins" id="bins"></div></div></div>
+<p class="hint" id="instructions">Drag the card to a category, or choose a category with a click, tap, or keyboard. There are no right or wrong answers.</p>
+<details id="review"><summary id="reviewLabel">Review your sort</summary><ul id="list"></ul></details>
+<div class="actions"><button id="next" class="primary" hidden>Continue to reflection</button><button class="secondary" id="undo" hidden>Undo last placement</button></div></section>
+<section id="reflect" class="panel" hidden><span class="meta">Stop and think</span><h2 tabindex="-1" id="reflectTitle">What do you want to be known for?</h2>
+<label for="chosen">Choose one value you want classmates to see in you.</label><select id="chosen"><option value="">Choose a value</option></select>
+<div id="prompt" hidden><blockquote>A classmate messages you after a tough week. “Can you send me your finished assignment? I just need to see how you did it.” The instructor asked everyone to work independently.</blockquote><p id="question"></p><p class="hint">Take a moment to think it through. Your response stays with you. Finish when you’re ready.</p></div>
+<div class="actions"><button id="finish" class="primary" hidden>Finish reflection</button><button class="secondary" id="back">Revisit my sort</button></div></section>
+<section id="done" class="panel" hidden><span class="meta">Reflection complete</span><h2 id="doneTitle" tabindex="-1">Your value in action</h2><p id="takeaway"></p><button class="secondary" id="revisit">Revisit my reflection</button></section>
+<button type="button" id="restart" class="secondary" hidden>Start over</button>
+<section id="resetConfirm" class="panel" hidden>
+<h2 id="resetTitle" tabindex="-1">Start this activity over?</h2>
+<p>This will clear your sorted cards and reflection choice and take you back to the first card.</p>
+<div class="actions">
+<button type="button" id="keep" class="primary">Keep my progress</button>
+<button type="button" id="clear" class="secondary">Yes, start over</button>
+</div></section>
+<div role="status" aria-live="polite" aria-atomic="true" class="sr" id="status"></div><noscript>Enable JavaScript to sort the value cards.</noscript></main>
+<script>
+/* Edit the labels and descriptions here to adapt the deck. All responses stay in this page session. */
+const values = [
+  ['Loyalty','Showing up for people who count on me.'],
+  ['Honesty','Giving a truthful account of what I did.'],
+  ['Achievement','Reaching goals I have worked toward.'],
+  ['Helpfulness','Making things easier for someone else.'],
+  ['Independence','Making my own choices and trusting my judgment.'],
+  ['Belonging','Feeling accepted by the people around me.'],
+  ['Courage','Speaking up when it feels uncomfortable.'],
+  ['Security','Protecting the stability I need to keep going.'],
+  ['Respect','Taking other people’s work, time, and boundaries seriously.'],
+  ['Authenticity','Letting my work and choices reflect who I am.'],
+  ['Family','Honoring the people and commitments I call family.'],
+  ['Faith or spiritual beliefs','Drawing on my spiritual convictions when I make a choice.']
+];
+const categories = ['I lean on this often','It depends on the situation','I rarely draw on this'];
+const placed = Array(values.length).fill(null);
+const history = [];
+const el = id => document.getElementById(id);
+const buttons = categories.map((label,index) => {
+  const button = document.createElement('button');
+  button.className = 'bin';
+  const title = document.createElement('b');
+  title.textContent = label;
+  const count = document.createElement('span');
+  count.className = 'count';
+  count.setAttribute('aria-hidden','true');
+  button.append(title,count);
+  button.onclick = () => place(index);
+  button.ondragover = event => {if (event.dataTransfer.types.includes('application/x-value-card')) {event.preventDefault();button.classList.add('over');}};
+  button.ondragleave = () => button.classList.remove('over');
+  button.ondrop = event => {
+    event.preventDefault();
+    button.classList.remove('over');
+    if(event.dataTransfer.getData('application/x-value-card') === String(current())) place(index);
+  };
+  el('bins').append(button);
+  return button;
+});
+function current(){return placed.indexOf(null);}
+function announce(message){el('status').textContent = message;}
+function place(category){
+  const index = current();
+  if(index === -1) return;
+  history.push({index,previous:null});
+  placed[index] = category;
+  render();
+  const next = current();
+  announce(values[index][0]+' placed in '+categories[category]+'. '+(next<0?'All values sorted.':'Next value: '+values[next].join('. ')));
+  if(next<0) el('next').focus();
+}
+el('card').ondragstart = event => event.dataTransfer.setData('application/x-value-card',String(current()));
+el('card').ondragend = () => buttons.forEach(button => button.classList.remove('over'));
+function render(){
+  const index = current();
+  const count = placed.filter(category=>category!==null).length;
+  el('position').textContent = index<0?'Sort complete':'Value '+(count+1)+' of '+values.length;
+  el('valueName').textContent = index<0?'Your values, sorted.':values[index][0];
+  el('meaning').textContent = index<0?'Review your choices below or continue to your reflection.':values[index][1];
+  el('card').draggable = index>=0;
+  buttons.forEach((button,i)=>{
+    const total = placed.filter(category=>category===i).length;
+    button.lastChild.textContent = total;
+    button.disabled = index<0;
+    button.setAttribute('aria-label',categories[i]+', '+total+' placed');
+  });
+  el('next').hidden = index>=0;
+  el('instructions').hidden = index<0;
+  el('undo').hidden = !history.length;
+  el('restart').hidden = count===0 && el('chosen').value==='';
+  el('reviewLabel').textContent = 'Review your sort ('+count+' of '+values.length+' placed)';
+  el('list').replaceChildren();
+  if(!count){const row=document.createElement('li');row.textContent='Your values will appear here as you sort.';el('list').append(row);}
+  placed.forEach((category,i)=>{
+    if(category===null) return;
+    const row = document.createElement('li');
+    const label = document.createElement('label');
+    label.htmlFor = 'move'+i;
+    label.textContent = values[i][0];
+    const select = document.createElement('select');
+    select.id = label.htmlFor;
+    categories.forEach((name,j)=>select.add(new Option(name,String(j))));
+    select.value = String(category);
+    select.onchange = () => {
+      history.push({index:i,previous:placed[i]});
+      placed[i] = Number(select.value);
+      render();
+      el('move'+i).focus();
+      announce(values[i][0]+' moved to '+categories[placed[i]]+'.');
+    };
+    row.append(label,select);
+    el('list').append(row);
+  });
+}
+el('undo').onclick = () => {
+  const change = history.pop();
+  placed[change.index] = change.previous;
+  render();
+  if(current()>=0) buttons[0].focus();
+  announce('Placement undone. '+(current()<0?'All values sorted.':'Current value: '+values[current()].join('. ')));
+};
+values.forEach(([name],i)=>el('chosen').add(new Option(name,String(i))));
+function show(section,focus){
+  ['sort','reflect','done','resetConfirm'].forEach(id=>el(id).hidden=id!==section);
+  focus.focus();
+}
+el('next').onclick = () => show('reflect',el('reflectTitle'));
+el('back').onclick = () => {el('review').open = true;show('sort',el('reviewLabel'));};
+el('chosen').onchange = () => {
+  const selected = el('chosen').value;
+  el('prompt').hidden = el('finish').hidden = selected==='';
+  if(selected!=='') el('question').textContent = 'You chose “'+values[Number(selected)][0]+'.” What could you say back that would reflect that value and still leave the work to your classmate? What might make that reply hard to send?';
+};
+el('finish').onclick = () => {
+  el('takeaway').textContent = 'You chose “'+values[Number(el('chosen').value)][0]+'” as a value you want classmates to see in you. The next time someone asks for your work, think back to the reply you came up with.';
+  show('done',el('doneTitle'));
+};
+el('revisit').onclick = () => show('reflect',el('reflectTitle'));
+let returnSection = 'sort';
+el('restart').onclick = () => {
+  returnSection = ['sort','reflect','done'].find(id => !el(id).hidden);
+  el('restart').hidden = true;
+  show('resetConfirm',el('resetTitle'));
+};
+el('keep').onclick = () => {
+  el('restart').hidden = false;
+  show(returnSection,el('restart'));
+};
+el('clear').onclick = () => {
+  placed.fill(null);
+  history.length = 0;
+  el('chosen').value = '';
+  el('chosen').onchange();
+  el('question').textContent = '';
+  el('takeaway').textContent = '';
+  el('review').open = false;
+  render();
+  show('sort',el('activityTitle'));
+  announce('Activity restarted. Value 1 of '+values.length+': '+values[0].join('. '));
+};
+render();
+</script></body></html>
